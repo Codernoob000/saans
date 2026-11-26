@@ -2,7 +2,7 @@
 
 > **The AI reads this file first and updates it last, every session.** Keep it short, factual, and current. Newest entries at the top of each log.
 
-**Last updated:** YYYY-MM-DD · **Current phase:** 0 · **Next task:** 0.1 Create the public repo
+**Last updated:** 2026-11-27 · **Current phase:** 0 · **Next task:** 0.3 pyproject.toml and pinned dependencies
 **Submission attempts used:** 0 of 3
 
 ---
@@ -11,7 +11,7 @@
 
 | Phase | Status | Notes |
 |---|---|---|
-| 0. Repo, tooling, decisions | ☐ Not started | |
+| 0. Repo, tooling, decisions | ◐ In progress | Tasks 0.1 and 0.2 verified done |
 | 1. Core engine: AQI and rules | ☐ Not started | |
 | 2. Core engine: impact model and actions | ☐ Not started | |
 | 3. Data layer | ☐ Not started | |
@@ -50,10 +50,10 @@ Status values: ☐ Not started · ◐ In progress · ☑ Done (exit checklist fu
 
 ## 3. Current task detail
 
-- **Task:** 0.1
+- **Task:** 0.3
 - **State:** not started
 - **Blockers:** none
-- **Next exact step:** create the repo, set it to public, clone it, and confirm that the only branch is `main`
+- **Next exact step:** create pyproject.toml and pin dependencies into requirements.txt and requirements-dev.txt
 
 ## 4. Decision log
 
@@ -76,6 +76,7 @@ Format: `D-NNN · date · decision · reason · alternatives rejected`. A decisi
 | D-013 | 2026-11-27 | Task 4.5 adds `templates_hi.json` + engine/API/action keys in `en.json`/`hi.json`; Phase 6 adds page/control keys together | Matches build order; keeps `en` and `hi` in sync | plan |
 | D-014 | 2026-11-27 | `/api/ask` and `/api/whatif` recompute plan from request `profile` on `plan_cache` miss | Keeps both endpoints stateless across restarts/TTL expiry | architecture, schema |
 | D-015 | 2026-11-27 | Replace `scripts/repo_guard.sh` with stdlib-only `scripts/repo_guard.py`; add `.gitattributes` with `* text=auto eol=lf` | Windows PowerShell compatibility and consistent LF line endings | architecture, plan, tracker |
+| D-016 | 2026-11-27 | Repo was initialised locally on `main` and `origin` remote added instead of cloning an empty repo | Same end state (`https://github.com/Codernoob000/saans.git`) | tracker |
 
 ## 5. Exact versions pinned (fill in Phase 0)
 
@@ -146,6 +147,7 @@ Format: `date · phase.task · what was done · tests added · commands run and 
 
 | Date | Entry |
 |---|---|
+| 2026-11-27 | 0.1–0.2 · Verified `main` branch, added `origin` remote, created `.gitignore` and `LICENSE`, logged D-016, marked 0.1 and 0.2 done. Next: 0.3. |
 | (first session) | Docs written: prd, flow, design, architecture, schema, rules, plan, tracker. Next: Phase 0, task 0.1. |
 
 ## 12. Pre-submission gate (copy of `plan.md` 8.4; tick on the final run)
