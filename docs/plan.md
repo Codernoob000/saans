@@ -25,7 +25,7 @@ Tasks
 - [ ] 0.4 Create the folder structure with empty modules and `__init__.py` files; a `/healthz` route only.
 - [ ] 0.5 `.github/workflows/ci.yml` (ruff, mypy, pytest, bandit, pip-audit, gitleaks, repo guard script).
 - [ ] 0.6 Verify the free-tier limits and model names for the LLM chain; fill `config/providers.yaml`. Re-check the Open-Meteo terms.
-- [ ] 0.7 `scripts/repo_guard.sh` (size, branch count, large files).
+- [ ] 0.7 `scripts/repo_guard.py` (standard library only: size, branch count, files over 500 KB).
 
 Exit checklist
 - [ ] CI is green on `main`; `GET /healthz` works locally.
@@ -97,7 +97,7 @@ Tasks
 - [ ] 4.2 Security middleware: headers, rate limits, the body size cap; tests that assert each header and limit.
 - [ ] 4.3 `services/plan_builder.py` orchestrating air data and the engine and the **template narrator** (`i18n/templates_*.json`, English first).
 - [ ] 4.4 `POST /api/plan`, `POST /api/whatif`, `GET /api/geocode` with contract tests (valid, invalid, boundary values, 413, 429).
-- [ ] 4.5 Hindi templates and `hi.json` UI strings (reviewed by a Hindi reader if possible).
+- [ ] 4.5 Hindi templates (`templates_hi.json`) plus `en.json` and `hi.json` keys for the engine, API, and actions (reviewed by a Hindi reader if possible). Keys are always added to `en.json` and `hi.json` together.
 
 Exit checklist
 - [ ] `curl` the plan endpoint with a sample profile and get a valid `PlanOut` in both languages.
@@ -127,7 +127,7 @@ Exit checklist
 
 ## Phase 6: Front end
 
-**Goal:** the bulletin, designed per `design.md` and wired per `flow.md`. Build in this order, one screen at a time.
+**Goal:** the bulletin, designed per `design.md` and wired per `flow.md`. Build in this order, one screen at a time. Add page and control i18n keys to `en.json` and `hi.json` together as each screen is built.
 
 Tasks
 - [ ] 6.1 `saans.css` tokens, base, layout, and components; fonts (subset to the limits in `design.md`). A page shell with the masthead, skip link, and footer.
@@ -183,7 +183,7 @@ Tasks
 Exit checklist
 - [ ] No Bucket A file is tracked, and `.gitignore` covers them.
 - [ ] No unused imports, dead code, unused dependencies, or unreferenced i18n and config entries remain.
-- [ ] No file over 300 lines, no function over 40 lines, complexity ≤ 10, and `mypy --strict` is clean.
+- [ ] No file over 300 lines (templates and CSS: 400), no function over 40 lines, complexity ≤ 10, and `mypy --strict` is clean.
 - [ ] `/security-audit` shows all PASS, with accepted risks (if any) recorded in `tracker.md`.
 - [ ] `.git` is under 5 MB; `gitleaks` is clean on the full history.
 - [ ] The README and docs contain no links to removed files.

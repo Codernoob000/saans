@@ -177,7 +177,7 @@ Config is validated into Pydantic models at startup. The app **refuses to start*
 | Request body cap | 8 KB (reject larger with 413) |
 | Home page weight | ≤ 150 KB excl. fonts; JS ≤ 20 KB; CSS ≤ 25 KB |
 
-Caches are in-process and are not shared across workers (acceptable for a single worker). Do not add Redis.
+Caches are in-process and are not shared across workers (acceptable for a single worker). Do not add Redis. If `plan_fingerprint` is missing from `plan_cache` (e.g. after a restart or TTL expiry), `/api/ask` and `/api/whatif` recompute the plan from the `profile` in the request.
 
 ## 10. Security architecture
 
@@ -197,14 +197,14 @@ Caches are in-process and are not shared across workers (acceptable for a single
 | Method / path | Request | Response | Errors |
 |---|---|---|---|
 | `GET /api/geocode?q=` | `q` 2–60 chars | `[{name, admin1, lat, lon}]` (≤ 5) | 422, 429, 502 (client falls back to presets) |
-| `POST /api/plan` | `ProfileIn` + `lang` | `PlanOut` | 413, 422, 429, 500 |
-| `POST /api/whatif` | `ProfileIn` + `overrides` (commute mode, purifier, window routine) | `ImpactOut` (engine only) | 422, 429 |
-| `POST /api/ask` | `AskIn` (question, thread of ≤ 2 prior turns, plan id, lang) | `AnswerOut` | 422, 429 |
+| `POST /api/plan` | `PlanRequest` | `PlanOut` | 413, 422, 429, 500 |
+| `POST /api/whatif` | `WhatIfRequest` | `ImpactOut` (engine only) | 422, 429 |
+| `POST /api/ask` | `AskRequest` | `AnswerOut` | 422, 429 |
 | `GET /healthz` | none | `{"status":"ok"}` | none |
 
-Errors share one shape: `{"error": {"code": "...", "message": "...", "request_id": "..."}}`. The plan call's source flags are `data_source: "live" | "snapshot"` and `narration: "llm" | "template"`.
+Errors share one shape: `{"error": {"code": "...", "message": "...", "request_id": "...", "retry_after_s": ...}}` (`retry_after_s` is `int | None`, set on `429`). The plan call's source flags are `data_source: "live" | "snapshot"` and `narration: "llm" | "template"`.
 
-`/api/ask` is stateless: the client sends the previous turns (max 2), and the server re-attaches the engine context by recomputing or reading the plan cache from the plan fingerprint. No server session.
+`/api/ask` and `/api/whatif` are stateless: the client sends `profile` and `plan_fingerprint`, and the server reads the engine context from `plan_cache` or recomputes the plan from the `profile` in the request on a cache miss. No server session.
 
 ## 12. Folder structure (final)
 
@@ -257,13 +257,15 @@ Errors share one shape: `{"error": {"code": "...", "message": "...", "request_id
 │   └── conftest.py
 ├── docs/                       # prd.md, flow.md, design.md, architecture.md, schema.md, plan.md
 ├── .github/workflows/ci.yml
+├── scripts/
+│   └── repo_guard.py
 ├── rules.md  tracker.md        # AI working files (kept in repo root)
 ├── README.md  LICENSE  .env.example  .gitignore  .gitattributes
 ├── pyproject.toml  requirements.txt  requirements-dev.txt
 └── Dockerfile                  # optional
 ```
 
-Limits: ≤ 300 lines per file, ≤ 40 lines per function (see `rules.md`).
+Limits: ≤ 300 lines per file for Python and JS, ≤ 400 lines for templates and CSS, ≤ 40 lines per function (see `rules.md`).
 
 ## 13. Environment variables (`.env.example`)
 
@@ -281,7 +283,7 @@ All optional: the app runs with none set.
 
 ## 14. CI pipeline (`.github/workflows/ci.yml`)
 
-Jobs on push and PR to `main`: (1) `ruff check`, `ruff format --check`; (2) `mypy --strict app`; (3) `pytest --cov` with fail-under 85 (core 90); (4) `bandit -r app`; (5) `pip-audit -r requirements.txt`; (6) gitleaks; (7) Playwright axe check against a launched app with `FORCE_SNAPSHOT=true FORCE_TEMPLATES=true`; (8) a repo guard script that fails if the repo is over 9 MB, has more than one branch, or contains a file over 500 KB (except fonts).
+Jobs on push and PR to `main`: (1) `ruff check`, `ruff format --check`; (2) `mypy --strict app`; (3) `pytest --cov` with fail-under 85 (core 90); (4) `bandit -r app`; (5) `pip-audit -r requirements.txt`; (6) gitleaks; (7) Playwright axe check against a launched app with `FORCE_SNAPSHOT=true FORCE_TEMPLATES=true`; (8) `python scripts/repo_guard.py`, which fails if the repo is over 9 MB (a deliberate 1 MB margin under the 10 MB rule), has more than one branch, or contains a file over 500 KB (except fonts).
 
 ## 15. Run, test, deploy (to appear in the README)
 

@@ -212,7 +212,7 @@ The number guard runs over every string in this model.
 
 ### `ErrorOut`
 
-`{"error": {"code": str, "message": str, "request_id": str}}`. Codes: `validation_error`, `payload_too_large`, `rate_limited` (adds `retry_after_s`), `upstream_unavailable`, `internal_error`.
+`{"error": {"code": str, "message": str, "request_id": str, "retry_after_s": int | None}}` (`retry_after_s` is optional, set on `429`). Codes: `validation_error`, `payload_too_large`, `rate_limited`, `upstream_unavailable`, `internal_error`.
 
 ## 4. Browser storage schema
 
@@ -232,9 +232,9 @@ On a schema bump, a migration function in `storage.js` upgrades `n → n+1` or d
 | `air_cache` | `f"{round(lat,2)}:{round(lon,2)}"` | Parsed hourly series | 15 min |
 | `geo_cache` | lowercased query | Result list | 24 h |
 | `narration_cache` | `sha256(engine_json + lang + prompt_version)` | `NarrationOut` | 30 min |
-| `plan_cache` | `plan_fingerprint` | Engine context (for `/api/ask`) | 30 min |
+| `plan_cache` | `plan_fingerprint` | Engine context (for `/api/ask` and `/api/whatif`) | 30 min |
 
-Nothing is persisted to disk. A restart empties all caches. `plan_cache` holds only engine output, never the raw profile.
+Nothing is persisted to disk. A restart empties all caches; on a cache miss, `/api/ask` and `/api/whatif` recompute the plan from the `profile` in the request. `plan_cache` holds only engine output, never the raw profile.
 
 ## 6. Static data files
 

@@ -49,7 +49,7 @@ One page with three numbered fieldsets. Progress is shown by headings, not a wiz
 |---|---|---|
 | 1 | **Where you live** | City search (combobox with typeahead), or a "Pick a preset" select (Delhi, Noida, Gurugram, Ghaziabad, Lucknow, Kanpur, Patna) |
 | 2 | **Who lives with you** | Adults (stepper 1–10), Children under 12 (0–10), Seniors 65+ (0–10), "Anyone with asthma or a lung/heart condition" (checkbox) |
-| 3 | **Your home and routine** | Home floor area (select: under 400 / 400–800 / 800–1200 / over 1200 sq ft), Purifier (none / one room / several), Cooking fuel (LPG / PNG / induction / biomass or wood), Commute mode (walk / two-wheeler / auto / bus / car / metro / work from home), One-way commute distance in km (0–60), Monthly budget for air quality (₹0 / up to 500 / up to 2,000 / over 2,000) |
+| 3 | **Your home and routine** | Home floor area (select: under 400 / 400–800 / 800–1200 / over 1200 sq ft), Purifier (none / DIY filter box / one room / several), Cooking fuel (LPG / PNG / induction / biomass or wood), Commute mode (walk / two-wheeler / auto / bus / car / metro / work from home), One-way commute distance in km (0–60), Monthly budget for air quality (₹0 / up to 500 / up to 2,000 / over 2,000) |
 
 ### 4.2 States
 

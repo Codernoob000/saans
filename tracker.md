@@ -68,6 +68,14 @@ Format: `D-NNN · date · decision · reason · alternatives rejected`. A decisi
 | D-005 | (setup) | LLM chain: Gemini → Groq → templates (two providers only) | Free tiers; two independent vendors plus templates give enough resilience for the expected traffic, with less to test and secure; verify in Phase 0 | architecture, prd |
 | D-006 | (setup) | Almanac / printed-bulletin visual concept, with a haze skyline | Distinctive, and the data is the artwork | design |
 | D-007 | (setup) | English and Hindi only | Inclusivity within scope | prd |
+| D-008 | 2026-11-27 | Add `diy_box` ("DIY filter box") to purifier options on `/start` | Aligns onboarding with `PurifierLevel` in `schema.md` and What-if in `design.md` | flow |
+| D-009 | 2026-11-27 | Rename request models in `architecture.md` section 11 to `PlanRequest`, `WhatIfRequest`, `AskRequest` | Aligns `architecture.md` with `schema.md` | architecture |
+| D-010 | 2026-11-27 | `ErrorOut` inner error includes optional `retry_after_s: int | None`, set on `429` | Aligns `architecture.md` and `schema.md` with `flow.md` countdown | schema, architecture |
+| D-011 | 2026-11-27 | File line limit is 300 for Python/JS, 400 for templates/CSS | Aligns `architecture.md` and `plan.md` 7B checklist with `rules.md` | architecture, plan |
+| D-012 | 2026-11-27 | Keep 9 MB limit in repo guard as a 1 MB margin under the 10 MB rule | Prevents accidental submission bloat | architecture |
+| D-013 | 2026-11-27 | Task 4.5 adds `templates_hi.json` + engine/API/action keys in `en.json`/`hi.json`; Phase 6 adds page/control keys together | Matches build order; keeps `en` and `hi` in sync | plan |
+| D-014 | 2026-11-27 | `/api/ask` and `/api/whatif` recompute plan from request `profile` on `plan_cache` miss | Keeps both endpoints stateless across restarts/TTL expiry | architecture, schema |
+| D-015 | 2026-11-27 | Replace `scripts/repo_guard.sh` with stdlib-only `scripts/repo_guard.py`; add `.gitattributes` with `* text=auto eol=lf` | Windows PowerShell compatibility and consistent LF line endings | architecture, plan, tracker |
 
 ## 5. Exact versions pinned (fill in Phase 0)
 
@@ -129,7 +137,7 @@ Rule: a fixed bug stays in the table (status "fixed", with the commit and test n
 | Free LLM tier changes or runs out | Chain plus templates (Phase 5) |
 | Open-Meteo outage or terms change | Snapshot fallback (Phase 3) |
 | Unverified constants shown as fact | Assumptions table and "estimate" labels (Phase 2 and 8) |
-| Repo over 10 MB or more than one branch | `repo_guard.sh` in CI (Phase 0), checklist (Phase 8) |
+| Repo over 10 MB or more than one branch | `repo_guard.py` in CI (Phase 0), checklist (Phase 8) |
 | Hindi copy quality | Review by a Hindi reader (Phase 4) |
 
 ## 11. Session log
