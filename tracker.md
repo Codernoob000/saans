@@ -1,0 +1,153 @@
+# Progress & Memory Tracker: Saans
+
+> **The AI reads this file first and updates it last, every session.** Keep it short, factual, and current. Newest entries at the top of each log.
+
+**Last updated:** YYYY-MM-DD · **Current phase:** 0 · **Next task:** 0.1 Create the public repo
+**Submission attempts used:** 0 of 3
+
+---
+
+## 1. Phase checklist
+
+| Phase | Status | Notes |
+|---|---|---|
+| 0. Repo, tooling, decisions | ☐ Not started | |
+| 1. Core engine: AQI and rules | ☐ Not started | |
+| 2. Core engine: impact model and actions | ☐ Not started | |
+| 3. Data layer | ☐ Not started | |
+| 4. API and templates (no LLM) | ☐ Not started | |
+| 5. LLM layer | ☐ Not started | |
+| 6. Front end | ☐ Not started | |
+| 7. Hardening and quality gates | ☐ Not started | |
+| 7B. Final cleanup and security checkup | ☐ Not started | `/cleanup`, then `/security-audit` |
+| 8. Docs and submission | ☐ Not started | |
+
+Status values: ☐ Not started · ◐ In progress · ☑ Done (exit checklist fully ticked and confirmed by the human).
+
+## 2. Acceptance criteria status (from `prd.md`)
+
+| ID | Status | Evidence (test name or manual check) |
+|---|---|---|
+| AC-01 AQI boundaries | ☐ | |
+| AC-02 Sensitivity shift and monotonicity | ☐ | |
+| AC-03 Plan endpoint contents and latency | ☐ | |
+| AC-04 Action fields and ordering | ☐ | |
+| AC-05 Purifier never raises indoor PM | ☐ | |
+| AC-06 What-if is engine only | ☐ | |
+| AC-07 Snapshot fallback with a notice | ☐ | |
+| AC-08 Template fallback with no LLM | ☐ | |
+| AC-09 Number guard | ☐ | |
+| AC-10 Q&A refusal and grounding | ☐ | |
+| AC-11 Language toggle | ☐ | |
+| AC-12 One-page print view | ☐ | |
+| AC-20 Security | ☐ | |
+| AC-21 Accessibility | ☐ | |
+| AC-22 Efficiency budgets | ☐ | |
+| AC-23 Coverage | ☐ | |
+| AC-24 Lint and types | ☐ | |
+| AC-25 Submission rules | ☐ | |
+| AC-26 README | ☐ | |
+
+## 3. Current task detail
+
+- **Task:** 0.1
+- **State:** not started
+- **Blockers:** none
+- **Next exact step:** create the repo, set it to public, clone it, and confirm that the only branch is `main`
+
+## 4. Decision log
+
+Format: `D-NNN · date · decision · reason · alternatives rejected`. A decision that changes a doc must name the doc updated.
+
+| ID | Date | Decision | Reason | Docs updated |
+|---|---|---|---|---|
+| D-001 | (setup) | Engine decides, LLM only explains | Testable logic, no hallucinated health advice | prd, architecture |
+| D-002 | (setup) | No server database, no accounts in v1 | Health-adjacent inputs are never stored; simpler and safer | schema, prd |
+| D-003 | (setup) | FastAPI plus Jinja2 plus vanilla JS, no build step | Small, fast, easy for evaluators to run | architecture |
+| D-004 | (setup) | Open-Meteo for air data, with a bundled snapshot fallback | Free, no key, always runnable | architecture |
+| D-005 | (setup) | LLM chain: Gemini → Groq → templates (two providers only) | Free tiers; two independent vendors plus templates give enough resilience for the expected traffic, with less to test and secure; verify in Phase 0 | architecture, prd |
+| D-006 | (setup) | Almanac / printed-bulletin visual concept, with a haze skyline | Distinctive, and the data is the artwork | design |
+| D-007 | (setup) | English and Hindi only | Inclusivity within scope | prd |
+
+## 5. Exact versions pinned (fill in Phase 0)
+
+| Package | Version | Date checked |
+|---|---|---|
+| python | 3.12.x | |
+| fastapi | | |
+| uvicorn | | |
+| pydantic / pydantic-settings | | |
+| httpx | | |
+| jinja2 | | |
+| slowapi | | |
+| pyyaml | | |
+| cachetools | | |
+| pytest, hypothesis, respx, ruff, mypy, bandit, pip-audit, playwright | | |
+
+## 6. LLM providers (fill in Phase 0)
+
+| Provider | Model chosen | Free-tier limits seen | Date checked | Smoke test passed |
+|---|---|---|---|---|
+| Gemini | | | | ☐ |
+| Groq | | | | ☐ |
+
+## 7. Assumptions to verify
+
+Anything marked `verified: false` in `assumptions.yaml` is listed here. Before submission, each must be either verified with a source or labelled as an estimate in the UI and the README.
+
+| Key | Current value | Source or "to verify" | Status |
+|---|---|---|---|
+| CPCB PM2.5 and PM10 breakpoints | (Phase 1) | Official CPCB AQI table | ☐ |
+| indoor.penetration_factor | | | ☐ |
+| indoor.deposition_rate | | | ☐ |
+| indoor.air_exchange (closed / vented / open) | | | ☐ |
+| indoor.diy_box_cadr | | | ☐ |
+| commute.in_vehicle_ratio (per mode) | | | ☐ |
+| commute.inhalation_rate (per mode) | | | ☐ |
+| emissions.ef (per mode) | | | ☐ |
+| cooking.source_rate (per fuel) | | | ☐ |
+| action costs in ₹ (all, labelled as estimates) | | | ☐ |
+
+## 8. Known bugs
+
+| ID | Found | Description | Severity | Status |
+|---|---|---|---|---|
+| (none yet) | | | | |
+
+Rule: a fixed bug stays in the table (status "fixed", with the commit and test name) until the final submission.
+
+## 9. Parked ideas (out of scope for v1; do not build)
+
+| Date | Idea | Why parked |
+|---|---|---|
+| | | |
+
+## 10. Risks being watched
+
+| Risk | Mitigation status |
+|---|---|
+| Free LLM tier changes or runs out | Chain plus templates (Phase 5) |
+| Open-Meteo outage or terms change | Snapshot fallback (Phase 3) |
+| Unverified constants shown as fact | Assumptions table and "estimate" labels (Phase 2 and 8) |
+| Repo over 10 MB or more than one branch | `repo_guard.sh` in CI (Phase 0), checklist (Phase 8) |
+| Hindi copy quality | Review by a Hindi reader (Phase 4) |
+
+## 11. Session log
+
+Format: `date · phase.task · what was done · tests added · commands run and results · commit hash · next step`
+
+| Date | Entry |
+|---|---|
+| (first session) | Docs written: prd, flow, design, architecture, schema, rules, plan, tracker. Next: Phase 0, task 0.1. |
+
+## 12. Pre-submission gate (copy of `plan.md` 8.4; tick on the final run)
+
+- [ ] One local and one remote branch, both `main`
+- [ ] `du -sh .git .` under 10 MB
+- [ ] The repo is public (checked logged out)
+- [ ] `gitleaks` is clean on the full history
+- [ ] CI is green on the latest commit
+- [ ] A clean-clone run works from the README alone
+- [ ] The README has: vertical, approach and logic, how it works, assumptions
+- [ ] Phase 7B done: `/cleanup` and `/security-audit` finished, every audit row PASS, accepted risks recorded
+- [ ] Attempt number recorded above
