@@ -11,7 +11,7 @@
 
 | Phase | Status | Notes |
 |---|---|---|
-| 0. Repo, tooling, decisions | ◐ In progress | Tasks 0.1–0.7 done; ready for Phase 0 gate |
+| 0. Repo, tooling, decisions | ◐ In progress | Tasks 0.1–0.7 done; local gate & `/healthz` pass; awaiting remote CI check |
 | 1. Core engine: AQI and rules | ☐ Not started | |
 | 2. Core engine: impact model and actions | ☐ Not started | |
 | 3. Data layer | ☐ Not started | |
@@ -44,8 +44,8 @@ Status values: ☐ Not started · ◐ In progress · ☑ Done (exit checklist fu
 | AC-21 Accessibility | ☐ | |
 | AC-22 Efficiency budgets | ☐ | |
 | AC-23 Coverage | ☐ | |
-| AC-24 Lint and types | ☐ | |
-| AC-25 Submission rules | ☐ | |
+| AC-24 Lint and types | ◐ | Phase 0: `ruff check`, `ruff format --check`, `mypy --strict app` pass on skeleton |
+| AC-25 Submission rules | ◐ | Phase 0: `repo_guard.py` passes (0.28 MB, `main` only) |
 | AC-26 README | ☐ | |
 
 ## 3. Current task detail
@@ -128,7 +128,7 @@ Anything marked `verified: false` in `assumptions.yaml` is listed here. Before s
 
 | ID | Found | Description | Severity | Status |
 |---|---|---|---|---|
-| (none yet) | | | | |
+| B-001 | 2026-11-27 | CI failed before job startup (`jobs_count=0`) because `actions/setup-python` SHA `0d5721d...` did not exist; fixed by looking up `v5` (`a26af69...`) from GitHub API | High | fixed |
 
 Rule: a fixed bug stays in the table (status "fixed", with the commit and test name) until the final submission.
 
@@ -154,6 +154,7 @@ Format: `date · phase.task · what was done · tests added · commands run and 
 
 | Date | Entry |
 |---|---|
+| 2026-11-27 | CI fix · Verified all 3 action SHAs via GitHub API, fixed `actions/setup-python` SHA (`a26af69be951a213d495a4c3e4e4022e16d87065 # v5`), added SHA-pinning rule to `rules.md`, logged `B-001`. |
 | 2026-11-27 | 0.7 · Added `scripts/repo_guard.py` (stdlib-only) and `tests/unit/test_repo_guard.py`. Gate passed. Ready for Phase 0 exit gate. |
 | 2026-11-27 | 0.6 · Verified Gemini (`gemini-3.5-flash-lite`), Groq (`llama-3.3-70b-versatile`), and Open-Meteo terms; created `config/providers.yaml` and `tests/unit/test_providers_config.py`. Gate passed. Next: 0.7. |
 | 2026-11-27 | 0.5 · Added `.github/workflows/ci.yml` with SHA-pinned actions (ruff, mypy, pytest, bandit, pip-audit, gitleaks, repo-guard, a11y). Gate passed. Next: 0.6. |

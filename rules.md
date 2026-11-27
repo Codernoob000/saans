@@ -97,6 +97,7 @@ Adding any package requires a `tracker.md` decision entry and human approval.
 - Never commit secrets. Run `gitleaks` before pushing if configured. If a secret is ever committed, **stop and tell the human**; rotating the key is not enough, because history must be rewritten.
 - Do not rewrite history on `main` except to remove a leaked secret, with human approval.
 - Never commit generated or large data files; the only data file is `data/snapshot_delhi.json` (< 50 KB).
+- Pin GitHub Actions only to SHAs looked up from the GitHub API for the intended tag. Never write a SHA from memory.
 
 ## 10. Communication rules
 
