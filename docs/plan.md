@@ -21,7 +21,7 @@ Paste this at the start of every AI session:
 Tasks
 - [x] 0.1 Create the public GitHub repo; clone it; the only branch is `main`.
 - [x] 0.2 Add the docs (`docs/*.md`), `rules.md`, `tracker.md`, `LICENSE`, `.gitignore`, `.gitattributes`.
-- [ ] 0.3 `pyproject.toml` (ruff, mypy strict, pytest config) and resolve and pin dependencies from `architecture.md` section 3 into `requirements*.txt`; record exact versions in `tracker.md`.
+- [x] 0.3 `pyproject.toml` (ruff, mypy strict, pytest config) and resolve and pin dependencies from `architecture.md` section 3 into `requirements*.txt`; record exact versions in `tracker.md`.
 - [ ] 0.4 Create the folder structure with empty modules and `__init__.py` files; a `/healthz` route only.
 - [ ] 0.5 `.github/workflows/ci.yml` (ruff, mypy, pytest, bandit, pip-audit, gitleaks, repo guard script).
 - [ ] 0.6 Verify the free-tier limits and model names for the LLM chain; fill `config/providers.yaml`. Re-check the Open-Meteo terms.

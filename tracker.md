@@ -2,7 +2,7 @@
 
 > **The AI reads this file first and updates it last, every session.** Keep it short, factual, and current. Newest entries at the top of each log.
 
-**Last updated:** 2026-11-27 · **Current phase:** 0 · **Next task:** 0.3 pyproject.toml and pinned dependencies
+**Last updated:** 2026-11-27 · **Current phase:** 0 · **Next task:** 0.4 Folder structure and /healthz route
 **Submission attempts used:** 0 of 3
 
 ---
@@ -11,7 +11,7 @@
 
 | Phase | Status | Notes |
 |---|---|---|
-| 0. Repo, tooling, decisions | ◐ In progress | Tasks 0.1 and 0.2 verified done |
+| 0. Repo, tooling, decisions | ◐ In progress | Tasks 0.1–0.3 done |
 | 1. Core engine: AQI and rules | ☐ Not started | |
 | 2. Core engine: impact model and actions | ☐ Not started | |
 | 3. Data layer | ☐ Not started | |
@@ -50,10 +50,10 @@ Status values: ☐ Not started · ◐ In progress · ☑ Done (exit checklist fu
 
 ## 3. Current task detail
 
-- **Task:** 0.3
+- **Task:** 0.4
 - **State:** not started
 - **Blockers:** none
-- **Next exact step:** create pyproject.toml and pin dependencies into requirements.txt and requirements-dev.txt
+- **Next exact step:** create the folder structure with empty modules, `__init__.py` files, and a `/healthz` route only
 
 ## 4. Decision log
 
@@ -77,21 +77,26 @@ Format: `D-NNN · date · decision · reason · alternatives rejected`. A decisi
 | D-014 | 2026-11-27 | `/api/ask` and `/api/whatif` recompute plan from request `profile` on `plan_cache` miss | Keeps both endpoints stateless across restarts/TTL expiry | architecture, schema |
 | D-015 | 2026-11-27 | Replace `scripts/repo_guard.sh` with stdlib-only `scripts/repo_guard.py`; add `.gitattributes` with `* text=auto eol=lf` | Windows PowerShell compatibility and consistent LF line endings | architecture, plan, tracker |
 | D-016 | 2026-11-27 | Repo was initialised locally on `main` and `origin` remote added instead of cloning an empty repo | Same end state (`https://github.com/Codernoob000/saans.git`) | tracker |
+| D-017 | 2026-11-27 | Use Python 3.13.1 locally (`requires-python = ">=3.12"` in `pyproject.toml`) while targeting `py312` in ruff/mypy/CI | Python 3.13.1 is installed locally; keeps CI on 3.12 | tracker |
 
 ## 5. Exact versions pinned (fill in Phase 0)
 
 | Package | Version | Date checked |
 |---|---|---|
-| python | 3.12.x | |
-| fastapi | | |
-| uvicorn | | |
-| pydantic / pydantic-settings | | |
-| httpx | | |
-| jinja2 | | |
-| slowapi | | |
-| pyyaml | | |
-| cachetools | | |
-| pytest, hypothesis, respx, ruff, mypy, bandit, pip-audit, playwright | | |
+| python | 3.13.1 (local) / 3.12 (CI target) | 2026-11-27 |
+| fastapi | 0.165.0 | 2026-11-27 |
+| uvicorn[standard] | 0.54.0 | 2026-11-27 |
+| pydantic / pydantic-settings | 2.14.4 / 2.16.3 | 2026-11-27 |
+| httpx | 0.29.0 | 2026-11-27 |
+| jinja2 | 3.1.6 | 2026-11-27 |
+| slowapi | 0.1.10 | 2026-11-27 |
+| pyyaml | 6.0.4 | 2026-11-27 |
+| cachetools | 8.0.3 | 2026-11-27 |
+| pytest, pytest-asyncio, pytest-cov | 9.2.0, 1.5.0, 7.1.0 | 2026-11-27 |
+| hypothesis, respx | 6.170.17, 0.23.1 | 2026-11-27 |
+| ruff, mypy, types-PyYAML, types-cachetools | 0.17.6, 2.4.1, 6.0.12.20261122, 7.0.0.20260713 | 2026-11-27 |
+| bandit, pip-audit | 1.9.4, 2.10.1 | 2026-11-27 |
+| playwright, axe-playwright-python | 1.65.2, 0.1.9 | 2026-11-27 |
 
 ## 6. LLM providers (fill in Phase 0)
 
@@ -147,6 +152,7 @@ Format: `date · phase.task · what was done · tests added · commands run and 
 
 | Date | Entry |
 |---|---|
+| 2026-11-27 | 0.3 · Created `pyproject.toml`, pinned `requirements.txt` and `requirements-dev.txt`, recorded versions + D-017 in `tracker.md`. Next: 0.4. |
 | 2026-11-27 | 0.1–0.2 · Verified `main` branch, added `origin` remote, created `.gitignore` and `LICENSE`, logged D-016, marked 0.1 and 0.2 done. Next: 0.3. |
 | (first session) | Docs written: prd, flow, design, architecture, schema, rules, plan, tracker. Next: Phase 0, task 0.1. |
 
