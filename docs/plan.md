@@ -46,9 +46,9 @@ Tasks
 - [x] 1.5 Trailing 24 h mean helper, with tests for short or missing series.
 
 Exit checklist
-- [ ] Coverage of `app/core` ≥ 90 percent; `mypy --strict` clean.
-- [ ] Breakpoint source recorded in `tracker.md`.
-- [ ] Property tests pass over 200+ generated examples.
+- [x] Coverage of `app/core` ≥ 90 percent; `mypy --strict` clean. (`app/core` 100.00%, 309/309 stmts; `mypy --strict app` 0 issues across 24 files)
+- [x] Breakpoint source recorded in `tracker.md`. (recorded as unverified, from memory, `verified: false`; fetch attempts and failures logged; pending verification against the official CPCB document)
+- [x] Property tests pass over 200+ generated examples (`test_aqi_properties.py`, `test_rules_properties.py`, `test_windows_properties.py`: 250 examples each, all passed).
 
 ---
 

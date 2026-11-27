@@ -2,7 +2,7 @@
 
 > **The AI reads this file first and updates it last, every session.** Keep it short, factual, and current. Newest entries at the top of each log.
 
-**Last updated:** 2026-11-28 · **Current phase:** 1 · **Next task:** Phase 1 exit gate (`/phase-gate`)
+**Last updated:** 2026-11-28 · **Current phase:** 2 · **Next task:** 2.1
 **Submission attempts used:** 0 of 3
 
 ---
@@ -12,7 +12,7 @@
 | Phase | Status | Notes |
 |---|---|---|
 | 0. Repo, tooling, decisions | ☑ Done | CI run #5 (`d7c25f5`, 2026-11-27) green; all exit items verified |
-| 1. Core engine: AQI and rules | ◐ In progress | Tasks 1.1–1.5 done; ready for Phase 1 gate |
+| 1. Core engine: AQI and rules | ☑ Done | Tasks 1.1–1.5 done; `app/core` 100% cov; unverified constants logged in Section 7 |
 | 2. Core engine: impact model and actions | ☐ Not started | |
 | 3. Data layer | ☐ Not started | |
 | 4. API and templates (no LLM) | ☐ Not started | |
@@ -43,8 +43,8 @@ Status values: ☐ Not started · ◐ In progress · ☑ Done (exit checklist fu
 | AC-20 Security | ☐ | |
 | AC-21 Accessibility | ☐ | |
 | AC-22 Efficiency budgets | ☐ | |
-| AC-23 Coverage | ☐ | |
-| AC-24 Lint and types | ◐ | Phase 0: `ruff check`, `ruff format --check`, `mypy --strict app` pass on skeleton |
+| AC-23 Coverage | ◐ | Phase 1: `app/core` 100.00% (309/309), overall 100.00% (317/317) |
+| AC-24 Lint and types | ◐ | Phase 1: `ruff check`, `ruff format --check`, `mypy --strict app` pass |
 | AC-25 Submission rules | ◐ | Phase 0: `repo_guard.py` passes (0.28 MB, `main` only) |
 | AC-26 README | ☐ | |
 
@@ -162,6 +162,7 @@ Format: `date · phase.task · what was done · tests added · commands run and 
 
 | Date | Entry |
 |---|---|
+| 2026-11-28 | Phase 1 gate · All 5 tasks (`1.1`–`1.5`) verified: `app/core` 100% cov, 6 Hypothesis properties (250 examples each), `ruff` & `mypy --strict` clean; unverified items logged in Section 7. Approved. |
 | 2026-11-28 | 1.5 · Implemented `trailing_24h_mean` (`MIN_VALID_TRAILING_HOURS = 18`, Option A) in `app/core/aqi.py`, unit + Hypothesis tests, logged D-020. Gate passed. Ready for `/phase-gate`. |
 | 2026-11-28 | 1.4 · Implemented `app/core/windows.py`, `tests/unit/test_windows.py`, `tests/property/test_windows_properties.py`; logged D-019 and window/hourly assumptions. Gate passed. Next: 1.5. |
 | 2026-11-28 | 1.3 · Added `config/thresholds.yaml` (`verified: false`), `app/core/rules.py`, `tests/unit/test_rules.py`, and `tests/property/test_rules_properties.py`. Gate passed. Next: 1.4. |
