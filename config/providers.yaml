@@ -1,0 +1,9 @@
+chain: # tried in order; first valid response wins
+  - name: gemini
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+    key_env: GEMINI_API_KEY
+    model: gemini-3.5-flash-lite
+  - name: groq
+    base_url: https://api.groq.com/openai/v1
+    key_env: GROQ_API_KEY
+    model: llama-3.3-70b-versatile
