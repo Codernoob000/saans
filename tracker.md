@@ -2,7 +2,7 @@
 
 > **The AI reads this file first and updates it last, every session.** Keep it short, factual, and current. Newest entries at the top of each log.
 
-**Last updated:** 2026-11-28 · **Current phase:** 1 · **Next task:** 1.3 `config/thresholds.yaml` and `core/rules.py`
+**Last updated:** 2026-11-28 · **Current phase:** 1 · **Next task:** 1.4 `core/windows.py`
 **Submission attempts used:** 0 of 3
 
 ---
@@ -12,7 +12,7 @@
 | Phase | Status | Notes |
 |---|---|---|
 | 0. Repo, tooling, decisions | ☑ Done | CI run #5 (`d7c25f5`, 2026-11-27) green; all exit items verified |
-| 1. Core engine: AQI and rules | ◐ In progress | Tasks 1.1–1.2 done |
+| 1. Core engine: AQI and rules | ◐ In progress | Tasks 1.1–1.3 done |
 | 2. Core engine: impact model and actions | ☐ Not started | |
 | 3. Data layer | ☐ Not started | |
 | 4. API and templates (no LLM) | ☐ Not started | |
@@ -29,7 +29,7 @@ Status values: ☐ Not started · ◐ In progress · ☑ Done (exit checklist fu
 | ID | Status | Evidence (test name or manual check) |
 |---|---|---|
 | AC-01 AQI boundaries | ◐ | `tests/unit/test_aqi.py`, `tests/property/test_aqi_properties.py` (estimated CPCB breakpoints, pending verification) |
-| AC-02 Sensitivity shift and monotonicity | ☐ | |
+| AC-02 Sensitivity shift and monotonicity | ☑ | `tests/unit/test_rules.py`, `tests/property/test_rules_properties.py` (250+ examples) |
 | AC-03 Plan endpoint contents and latency | ☐ | |
 | AC-04 Action fields and ordering | ☐ | |
 | AC-05 Purifier never raises indoor PM | ☐ | |
@@ -50,10 +50,10 @@ Status values: ☐ Not started · ◐ In progress · ☑ Done (exit checklist fu
 
 ## 3. Current task detail
 
-- **Task:** 1.3
+- **Task:** 1.4
 - **State:** not started
 - **Blockers:** none
-- **Next exact step:** create `config/thresholds.yaml` and implement `app/core/rules.py` (sensitivity shift, effective band, advice matrix, monotonicity property test)
+- **Next exact step:** implement `app/core/windows.py` (hour ranking and best contiguous waking-hour window) with edge-case tests
 
 ## 4. Decision log
 
@@ -124,6 +124,7 @@ Anything marked `verified: false` in `assumptions.yaml` is listed here. Before s
 | emissions.ef (per mode) | | | ☐ |
 | cooking.source_rate (per fuel) | | | ☐ |
 | action costs in ₹ (all, labelled as estimates) | | | ☐ |
+| `thresholds.yaml` (`advice_matrix` and `mask_rules.min_effective_band`) | 6 bands × 4 activities; `mask_min_band: poor` | Project assumption (`verified: false`, pending review) | ☐ |
 
 ## 8. Known bugs
 
@@ -156,6 +157,7 @@ Format: `date · phase.task · what was done · tests added · commands run and 
 
 | Date | Entry |
 |---|---|
+| 2026-11-28 | 1.3 · Added `config/thresholds.yaml` (`verified: false`), `app/core/rules.py`, `tests/unit/test_rules.py`, and `tests/property/test_rules_properties.py`. Gate passed. Next: 1.4. |
 | 2026-11-28 | 1.2 · Implemented `app/core/aqi.py` (`ESTIMATED_CPCB_BREAKPOINTS`, `verified: false`), `tests/unit/test_aqi.py`, `tests/property/test_aqi_properties.py`; logged D-018 and CPCB fetch/verification item. Gate passed. Next: 1.3. |
 | 2026-11-27 | 1.1 · Implemented 12 domain enums, `DomainError`, and 11 Phase 1 frozen dataclasses in `app/core/models.py` with contract tests in `tests/unit/test_models.py`. Gate passed. Next: 1.2. |
 | 2026-11-27 | Phase 0 gate · CI run #5 (`d7c25f5`, 2026-11-27) green on all 4 jobs; Phase 0 marked ☑ Done. Awaiting `APPROVED PHASE 1`. |

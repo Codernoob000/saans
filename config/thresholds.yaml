@@ -1,0 +1,137 @@
+# Project assumptions for sensitivity shift, advice matrix, and mask rules (verified: false, pending review).
+sensitivity:
+  child_max_age: 12
+  senior_min_age: 65
+  shift: 1
+
+mask_rules:
+  min_effective_band: poor
+  verified: false
+
+advice_matrix:
+  good:
+    outdoor_play:
+      level: normal
+      allowed: true
+      note_key: advice.outdoor_play.normal
+      verified: false
+    commute:
+      level: normal
+      allowed: true
+      note_key: advice.commute.normal
+      verified: false
+    ventilation:
+      level: normal
+      allowed: true
+      note_key: advice.ventilation.normal
+      verified: false
+    exercise:
+      level: normal
+      allowed: true
+      note_key: advice.exercise.normal
+      verified: false
+  satisfactory:
+    outdoor_play:
+      level: normal
+      allowed: true
+      note_key: advice.outdoor_play.normal
+      verified: false
+    commute:
+      level: normal
+      allowed: true
+      note_key: advice.commute.normal
+      verified: false
+    ventilation:
+      level: normal
+      allowed: true
+      note_key: advice.ventilation.normal
+      verified: false
+    exercise:
+      level: caution
+      allowed: true
+      note_key: advice.exercise.caution
+      verified: false
+  moderate:
+    outdoor_play:
+      level: caution
+      allowed: true
+      note_key: advice.outdoor_play.caution
+      verified: false
+    commute:
+      level: caution
+      allowed: true
+      note_key: advice.commute.caution
+      verified: false
+    ventilation:
+      level: caution
+      allowed: true
+      note_key: advice.ventilation.caution
+      verified: false
+    exercise:
+      level: caution
+      allowed: true
+      note_key: advice.exercise.caution
+      verified: false
+  poor:
+    outdoor_play:
+      level: limit
+      allowed: false
+      note_key: advice.outdoor_play.limit
+      verified: false
+    commute:
+      level: caution
+      allowed: true
+      note_key: advice.commute.caution
+      verified: false
+    ventilation:
+      level: avoid
+      allowed: false
+      note_key: advice.ventilation.avoid
+      verified: false
+    exercise:
+      level: limit
+      allowed: false
+      note_key: advice.exercise.limit
+      verified: false
+  very_poor:
+    outdoor_play:
+      level: avoid
+      allowed: false
+      note_key: advice.outdoor_play.avoid
+      verified: false
+    commute:
+      level: limit
+      allowed: false
+      note_key: advice.commute.limit
+      verified: false
+    ventilation:
+      level: avoid
+      allowed: false
+      note_key: advice.ventilation.avoid
+      verified: false
+    exercise:
+      level: avoid
+      allowed: false
+      note_key: advice.exercise.avoid
+      verified: false
+  severe:
+    outdoor_play:
+      level: avoid
+      allowed: false
+      note_key: advice.outdoor_play.avoid
+      verified: false
+    commute:
+      level: avoid
+      allowed: false
+      note_key: advice.commute.avoid
+      verified: false
+    ventilation:
+      level: avoid
+      allowed: false
+      note_key: advice.ventilation.avoid
+      verified: false
+    exercise:
+      level: avoid
+      allowed: false
+      note_key: advice.exercise.avoid
+      verified: false
