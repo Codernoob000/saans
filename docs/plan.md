@@ -39,7 +39,7 @@ Exit checklist
 **Goal:** trustworthy air-quality maths and the safety logic.
 
 Tasks
-- [ ] 1.1 `core/models.py`: enums and domain dataclasses (`schema.md` section 1).
+- [x] 1.1 `core/models.py`: enums and domain dataclasses (`schema.md` section 1).
 - [ ] 1.2 `core/aqi.py`: CPCB breakpoints (verified against the official table; cite the source in a comment and in `tracker.md`), sub-index, AQI, band. Table-driven tests at every boundary.
 - [ ] 1.3 `config/thresholds.yaml` and `core/rules.py`: the sensitivity shift, effective band, advice matrix (band × activity). Property test: monotonicity.
 - [ ] 1.4 `core/windows.py`: hour ranking and the best contiguous window, with tests for edge cases (all bad, all good, window at the day's end).
