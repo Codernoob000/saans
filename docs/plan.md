@@ -43,7 +43,7 @@ Tasks
 - [x] 1.2 `core/aqi.py`: estimated CPCB breakpoints, pending verification (source status and assumptions recorded in `tracker.md`), sub-index, AQI, band. Table-driven tests at every boundary.
 - [x] 1.3 `config/thresholds.yaml` and `core/rules.py`: the sensitivity shift, effective band, advice matrix (band × activity). Property test: monotonicity.
 - [x] 1.4 `core/windows.py`: hour ranking and the best contiguous window, with tests for edge cases (all bad, all good, window at the day's end).
-- [ ] 1.5 Trailing 24 h mean helper, with tests for short or missing series.
+- [x] 1.5 Trailing 24 h mean helper, with tests for short or missing series.
 
 Exit checklist
 - [ ] Coverage of `app/core` ≥ 90 percent; `mypy --strict` clean.

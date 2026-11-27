@@ -2,7 +2,7 @@
 
 > **The AI reads this file first and updates it last, every session.** Keep it short, factual, and current. Newest entries at the top of each log.
 
-**Last updated:** 2026-11-28 · **Current phase:** 1 · **Next task:** 1.5 Trailing 24 h mean helper
+**Last updated:** 2026-11-28 · **Current phase:** 1 · **Next task:** Phase 1 exit gate (`/phase-gate`)
 **Submission attempts used:** 0 of 3
 
 ---
@@ -12,7 +12,7 @@
 | Phase | Status | Notes |
 |---|---|---|
 | 0. Repo, tooling, decisions | ☑ Done | CI run #5 (`d7c25f5`, 2026-11-27) green; all exit items verified |
-| 1. Core engine: AQI and rules | ◐ In progress | Tasks 1.1–1.4 done |
+| 1. Core engine: AQI and rules | ◐ In progress | Tasks 1.1–1.5 done; ready for Phase 1 gate |
 | 2. Core engine: impact model and actions | ☐ Not started | |
 | 3. Data layer | ☐ Not started | |
 | 4. API and templates (no LLM) | ☐ Not started | |
@@ -50,10 +50,10 @@ Status values: ☐ Not started · ◐ In progress · ☑ Done (exit checklist fu
 
 ## 3. Current task detail
 
-- **Task:** 1.5
-- **State:** not started
+- **Task:** Phase 1 exit gate (`/phase-gate`)
+- **State:** ready
 - **Blockers:** none
-- **Next exact step:** implement trailing 24 h mean helper with tests for short or missing series
+- **Next exact step:** run `/phase-gate` for Phase 1 and verify exit checklist
 
 ## 4. Decision log
 
@@ -80,6 +80,7 @@ Format: `D-NNN · date · decision · reason · alternatives rejected`. A decisi
 | D-017 | 2026-11-27 | Use Python 3.13.1 locally (`requires-python = ">=3.12"` in `pyproject.toml`) while targeting `py312` in ruff/mypy/CI | Python 3.13.1 is installed locally; keeps CI on 3.12 | tracker |
 | D-018 | 2026-11-28 | AQI gap & edge rules: round concentrations half-up (`floor(x + 0.5)`), cap at 500, tie goes to `pm25`, document partial AQI (PM2.5+PM10 only) and estimated CPCB breakpoints (`380`/`510` Severe bounds) as `verified: false` | Preserves bracket endpoints without continuous-interval drift; avoids unverified constants | tracker, plan |
 | D-019 | 2026-11-28 | Duplicate hours in the hourly list raise `DomainError` (Option A); the data layer must supply unique hours `0..23`. A ribbon spanning midnight would be a schema change | Keeps `windows.py` unambiguous and deterministic without silent deduplication | tracker |
+| D-020 | 2026-11-28 | `trailing_24h_mean` uses strict Option A: `MIN_VALID_TRAILING_HOURS = 18` out of trailing 24 positions; fewer valid readings raise `DomainError` | Avoids misleading 24h AQI averages from sparse series | tracker |
 
 ## 5. Exact versions pinned (fill in Phase 0)
 
@@ -128,6 +129,7 @@ Anything marked `verified: false` in `assumptions.yaml` is listed here. Before s
 | `thresholds.yaml` (`advice_matrix` and `mask_rules.min_effective_band`) | 6 bands × 4 activities; `mask_min_band: poor` | Project assumption (`verified: false`, pending review) | ☐ |
 | `windows.py` (`WAKING_START_HOUR`, `WAKING_END_HOUR`, `min_len`) | `6`, `22`; `2` (play), `2` (commute), `1` (ventilation) | Project assumption (`verified: false`, pending review) | ☐ |
 | Hourly AQI approximation (for `/method`) | Hourly readings scored with the same breakpoints as 24h AQI | Project assumption (`verified: false`; CPCB breakpoints are likely defined for 24-hour averages) | ☐ |
+| `aqi.py` (`MIN_VALID_TRAILING_HOURS`) | `18` of trailing `24` positions | Project assumption (`verified: false`, pending review) | ☐ |
 
 ## 8. Known bugs
 
@@ -160,6 +162,7 @@ Format: `date · phase.task · what was done · tests added · commands run and 
 
 | Date | Entry |
 |---|---|
+| 2026-11-28 | 1.5 · Implemented `trailing_24h_mean` (`MIN_VALID_TRAILING_HOURS = 18`, Option A) in `app/core/aqi.py`, unit + Hypothesis tests, logged D-020. Gate passed. Ready for `/phase-gate`. |
 | 2026-11-28 | 1.4 · Implemented `app/core/windows.py`, `tests/unit/test_windows.py`, `tests/property/test_windows_properties.py`; logged D-019 and window/hourly assumptions. Gate passed. Next: 1.5. |
 | 2026-11-28 | 1.3 · Added `config/thresholds.yaml` (`verified: false`), `app/core/rules.py`, `tests/unit/test_rules.py`, and `tests/property/test_rules_properties.py`. Gate passed. Next: 1.4. |
 | 2026-11-28 | 1.2 · Implemented `app/core/aqi.py` (`ESTIMATED_CPCB_BREAKPOINTS`, `verified: false`), `tests/unit/test_aqi.py`, `tests/property/test_aqi_properties.py`; logged D-018 and CPCB fetch/verification item. Gate passed. Next: 1.3. |

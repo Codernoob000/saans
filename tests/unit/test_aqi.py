@@ -3,7 +3,7 @@ from typing import Literal
 
 import pytest
 
-from app.core.aqi import aqi, band_for, sub_index
+from app.core.aqi import MIN_VALID_TRAILING_HOURS, aqi, band_for, sub_index, trailing_24h_mean
 from app.core.models import Band, DomainError
 
 
@@ -98,3 +98,34 @@ def test_band_for_out_of_range_raises_domain_error(bad_aqi: int) -> None:
     """band_for rejects AQI values outside 0..500."""
     with pytest.raises(DomainError):
         band_for(bad_aqi)
+
+
+def test_trailing_24h_mean_uses_last_24_oldest_to_newest() -> None:
+    """Ascending 36-hour series uses only the trailing 24 positions (13..36)."""
+    series: list[float | None] = [float(i) for i in range(1, 37)]
+    assert trailing_24h_mean(series) == pytest.approx(24.5)
+
+
+def test_trailing_24h_mean_strict_min_valid_boundaries() -> None:
+    """Fewer than 18 valid readings raise DomainError; 18 or more succeed."""
+    assert MIN_VALID_TRAILING_HOURS == 18
+    with pytest.raises(DomainError):
+        trailing_24h_mean([])
+    with pytest.raises(DomainError):
+        trailing_24h_mean([None] * 24)
+    with pytest.raises(DomainError):
+        trailing_24h_mean([10.0] * 17)
+    with pytest.raises(DomainError):
+        trailing_24h_mean([10.0] * 17 + [None] * 7)
+
+    assert trailing_24h_mean([20.0] * 18) == pytest.approx(20.0)
+    mixed: list[float | None] = [None] * 6 + [float(i) for i in range(1, 19)]
+    assert trailing_24h_mean(mixed) == pytest.approx(9.5)
+
+
+@pytest.mark.parametrize("bad_val", [-0.1, math.nan, math.inf])
+def test_trailing_24h_mean_rejects_invalid_values_in_trailing_window(bad_val: float) -> None:
+    """Negative, NaN, or inf values inside the trailing 24 positions raise DomainError."""
+    series: list[float | None] = [10.0] * 23 + [bad_val]
+    with pytest.raises(DomainError):
+        trailing_24h_mean(series)

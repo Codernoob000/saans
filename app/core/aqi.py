@@ -11,6 +11,7 @@ Assumptions documented for /method:
 from __future__ import annotations
 
 import math
+from collections.abc import Sequence
 from typing import Literal
 
 from app.core.models import AqiResult, Band, DomainError
@@ -20,6 +21,8 @@ Pollutant = Literal["pm25", "pm10"]
 Breakpoint = tuple[int, int, int, int, Band]
 
 MAX_AQI = 500
+TRAILING_HOURS = 24
+MIN_VALID_TRAILING_HOURS = 18  # project assumption, unverified
 
 # UNVERIFIED (verified: false): estimated CPCB breakpoints, pending verification
 # against the official CPCB technical document (including Severe upper bounds 380 and 510).
@@ -100,3 +103,26 @@ def aqi(pm25_ugm3: float, pm10_ugm3: float) -> AqiResult:
         pm25_24h_ugm3=pm25_ugm3,
         pm10_24h_ugm3=pm10_ugm3,
     )
+
+
+def trailing_24h_mean(values_ugm3: Sequence[float | None]) -> float:
+    """Return the mean of valid concentrations (ug/m^3) over the last 24 list positions.
+
+    The caller must pass readings ordered oldest to newest. ``None`` gaps are skipped;
+    every non-``None`` entry in the trailing window is validated with
+    ``_validate_concentration``. Raises ``DomainError`` if fewer than
+    ``MIN_VALID_TRAILING_HOURS`` (18) valid readings are present.
+    """
+    trailing = values_ugm3[-TRAILING_HOURS:]
+    valid: list[float] = []
+    for val in trailing:
+        if val is None:
+            continue
+        _validate_concentration(val)
+        valid.append(val)
+    if len(valid) < MIN_VALID_TRAILING_HOURS:
+        raise DomainError(
+            f"Need at least {MIN_VALID_TRAILING_HOURS} valid readings in trailing "
+            f"{TRAILING_HOURS}h window, got {len(valid)}"
+        )
+    return sum(valid) / len(valid)
