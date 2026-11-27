@@ -2,7 +2,7 @@
 
 > **The AI reads this file first and updates it last, every session.** Keep it short, factual, and current. Newest entries at the top of each log.
 
-**Last updated:** 2026-11-27 · **Current phase:** 0 · **Next task:** 0.7 scripts/repo_guard.py
+**Last updated:** 2026-11-27 · **Current phase:** 0 · **Next task:** Phase 0 exit gate (`/phase-gate`)
 **Submission attempts used:** 0 of 3
 
 ---
@@ -11,7 +11,7 @@
 
 | Phase | Status | Notes |
 |---|---|---|
-| 0. Repo, tooling, decisions | ◐ In progress | Tasks 0.1–0.6 done |
+| 0. Repo, tooling, decisions | ◐ In progress | Tasks 0.1–0.7 done; ready for Phase 0 gate |
 | 1. Core engine: AQI and rules | ☐ Not started | |
 | 2. Core engine: impact model and actions | ☐ Not started | |
 | 3. Data layer | ☐ Not started | |
@@ -50,10 +50,10 @@ Status values: ☐ Not started · ◐ In progress · ☑ Done (exit checklist fu
 
 ## 3. Current task detail
 
-- **Task:** 0.7
-- **State:** not started
+- **Task:** Phase 0 exit gate (`/phase-gate`)
+- **State:** ready
 - **Blockers:** none
-- **Next exact step:** create `scripts/repo_guard.py` (standard library only: size < 9 MB, single `main` branch, no file > 500 KB except fonts)
+- **Next exact step:** verify Phase 0 exit checklist in `docs/plan.md` and confirm CI is green on `main`
 
 ## 4. Decision log
 
@@ -154,6 +154,7 @@ Format: `date · phase.task · what was done · tests added · commands run and 
 
 | Date | Entry |
 |---|---|
+| 2026-11-27 | 0.7 · Added `scripts/repo_guard.py` (stdlib-only) and `tests/unit/test_repo_guard.py`. Gate passed. Ready for Phase 0 exit gate. |
 | 2026-11-27 | 0.6 · Verified Gemini (`gemini-3.5-flash-lite`), Groq (`llama-3.3-70b-versatile`), and Open-Meteo terms; created `config/providers.yaml` and `tests/unit/test_providers_config.py`. Gate passed. Next: 0.7. |
 | 2026-11-27 | 0.5 · Added `.github/workflows/ci.yml` with SHA-pinned actions (ruff, mypy, pytest, bandit, pip-audit, gitleaks, repo-guard, a11y). Gate passed. Next: 0.6. |
 | 2026-11-27 | 0.4 · Created `app/` package skeleton, directory placeholders, `/healthz` route, and `tests/api/test_healthz.py`. Gate passed. Next: 0.5. |

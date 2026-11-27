@@ -25,7 +25,7 @@ Tasks
 - [x] 0.4 Create the folder structure with empty modules and `__init__.py` files; a `/healthz` route only.
 - [x] 0.5 `.github/workflows/ci.yml` (ruff, mypy, pytest, bandit, pip-audit, gitleaks, repo guard script).
 - [x] 0.6 Verify the free-tier limits and model names for the LLM chain; fill `config/providers.yaml`. Re-check the Open-Meteo terms.
-- [ ] 0.7 `scripts/repo_guard.py` (standard library only: size, branch count, files over 500 KB).
+- [x] 0.7 `scripts/repo_guard.py` (standard library only: size, branch count, files over 500 KB).
 
 Exit checklist
 - [ ] CI is green on `main`; `GET /healthz` works locally.
