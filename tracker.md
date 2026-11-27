@@ -129,6 +129,7 @@ Anything marked `verified: false` in `assumptions.yaml` is listed here. Before s
 | ID | Found | Description | Severity | Status |
 |---|---|---|---|---|
 | B-001 | 2026-11-27 | CI failed before job startup (`jobs_count=0`) because `actions/setup-python` SHA `0d5721d...` did not exist; fixed by looking up `v5` (`a26af69...`) from GitHub API | High | fixed |
+| B-002 | 2026-11-27 | CI failed before job startup (`jobs_count=0`) because `hashFiles()` was used in job-level `if:` (`repo-guard`, `a11y`); removed from `repo-guard`, moved to step-level `if:` on `a11y` with visible skip notice + Phase 7 task 7.7 to remove the skip | High | fixed |
 
 Rule: a fixed bug stays in the table (status "fixed", with the commit and test name) until the final submission.
 

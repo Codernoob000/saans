@@ -29,8 +29,8 @@ Tasks
 
 Exit checklist
 - [ ] CI is green on `main`; `GET /healthz` works locally.
-- [ ] `git branch -a` shows only `main`.
-- [ ] Pinned versions and provider choices are logged in `tracker.md`.
+- [x] `git branch -a` shows only `main`.
+- [x] Pinned versions and provider choices are logged in `tracker.md`.
 
 ---
 
@@ -160,6 +160,7 @@ Tasks
 - [ ] 7.4 Coverage gap pass; add missing tests (not padding).
 - [ ] 7.5 `ruff`, `mypy --strict`, file/function length audit against `rules.md`.
 - [ ] 7.6 A real-world sanity check of three sample cities against a public AQI source; record the differences and reasons in the README limitations.
+- [ ] 7.7 Remove the `hashFiles` skip from the `a11y` job in `.github/workflows/ci.yml` so the axe check is mandatory.
 
 Exit checklist
 - [ ] All of the `prd.md` acceptance criteria AC-01 to AC-26 are checked off in `tracker.md`.

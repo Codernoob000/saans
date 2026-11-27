@@ -64,7 +64,6 @@ jobs:
   repo-guard:
     name: Repo guard
     runs-on: ubuntu-latest
-    if: hashFiles('scripts/repo_guard.py') != ''
     steps:
       - name: Checkout full history
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -82,12 +81,16 @@ jobs:
   a11y:
     name: Accessibility (Playwright + axe)
     runs-on: ubuntu-latest
-    if: hashFiles('tests/a11y/test_*.py') != ''
     steps:
       - name: Checkout
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
+      - name: Notice when a11y tests are absent
+        if: hashFiles('tests/a11y/test_*.py') == ''
+        run: echo "a11y tests not present yet, skipped"
+
       - name: Set up Python 3.12
+        if: hashFiles('tests/a11y/test_*.py') != ''
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
@@ -95,12 +98,14 @@ jobs:
           cache-dependency-path: requirements*.txt
 
       - name: Install dependencies and Chromium
+        if: hashFiles('tests/a11y/test_*.py') != ''
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements-dev.txt
           playwright install chromium
 
       - name: Run axe accessibility tests
+        if: hashFiles('tests/a11y/test_*.py') != ''
         env:
           FORCE_SNAPSHOT: "true"
           FORCE_TEMPLATES: "true"
