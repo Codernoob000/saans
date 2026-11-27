@@ -91,3 +91,10 @@ def test_aqi_tie_goes_to_pm25_and_caps_at_500() -> None:
     capped = aqi(500.0, 700.0)
     assert capped.value == 500
     assert capped.band == Band.SEVERE
+
+
+@pytest.mark.parametrize("bad_aqi", [-1, 501])
+def test_band_for_out_of_range_raises_domain_error(bad_aqi: int) -> None:
+    """band_for rejects AQI values outside 0..500."""
+    with pytest.raises(DomainError):
+        band_for(bad_aqi)

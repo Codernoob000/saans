@@ -48,7 +48,6 @@ _BAND_THRESHOLDS: tuple[tuple[int, Band], ...] = (
     (200, Band.MODERATE),
     (300, Band.POOR),
     (400, Band.VERY_POOR),
-    (500, Band.SEVERE),
 )
 
 
