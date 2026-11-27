@@ -28,7 +28,7 @@ Tasks
 - [x] 0.7 `scripts/repo_guard.py` (standard library only: size, branch count, files over 500 KB).
 
 Exit checklist
-- [ ] CI is green on `main`; `GET /healthz` works locally.
+- [x] CI is green on `main`; `GET /healthz` works locally. (CI run `#5` on `d7c25f5`, `2026-11-27`; local `GET /healthz` `200 {"status":"ok"}`)
 - [x] `git branch -a` shows only `main`.
 - [x] Pinned versions and provider choices are logged in `tracker.md`.
 

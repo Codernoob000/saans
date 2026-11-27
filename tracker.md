@@ -2,7 +2,7 @@
 
 > **The AI reads this file first and updates it last, every session.** Keep it short, factual, and current. Newest entries at the top of each log.
 
-**Last updated:** 2026-11-27 · **Current phase:** 0 · **Next task:** Phase 0 exit gate (`/phase-gate`)
+**Last updated:** 2026-11-27 · **Current phase:** 0 (Done; awaiting `APPROVED PHASE 1`) · **Next task:** 1.1 `core/models.py`
 **Submission attempts used:** 0 of 3
 
 ---
@@ -11,7 +11,7 @@
 
 | Phase | Status | Notes |
 |---|---|---|
-| 0. Repo, tooling, decisions | ◐ In progress | Tasks 0.1–0.7 done; local gate & `/healthz` pass; awaiting remote CI check |
+| 0. Repo, tooling, decisions | ☑ Done | CI run #5 (`d7c25f5`, 2026-11-27) green; all exit items verified |
 | 1. Core engine: AQI and rules | ☐ Not started | |
 | 2. Core engine: impact model and actions | ☐ Not started | |
 | 3. Data layer | ☐ Not started | |
@@ -50,10 +50,10 @@ Status values: ☐ Not started · ◐ In progress · ☑ Done (exit checklist fu
 
 ## 3. Current task detail
 
-- **Task:** Phase 0 exit gate (`/phase-gate`)
-- **State:** ready
+- **Task:** 1.1 (awaiting `APPROVED PHASE 1`)
+- **State:** not started
 - **Blockers:** none
-- **Next exact step:** verify Phase 0 exit checklist in `docs/plan.md` and confirm CI is green on `main`
+- **Next exact step:** begin Phase 1 (`core/models.py`) after `APPROVED PHASE 1`
 
 ## 4. Decision log
 
@@ -155,6 +155,7 @@ Format: `date · phase.task · what was done · tests added · commands run and 
 
 | Date | Entry |
 |---|---|
+| 2026-11-27 | Phase 0 gate · CI run #5 (`d7c25f5`, 2026-11-27) green on all 4 jobs; Phase 0 marked ☑ Done. Awaiting `APPROVED PHASE 1`. |
 | 2026-11-27 | CI fix · Verified all 3 action SHAs via GitHub API, fixed `actions/setup-python` SHA (`a26af69be951a213d495a4c3e4e4022e16d87065 # v5`), added SHA-pinning rule to `rules.md`, logged `B-001`. |
 | 2026-11-27 | 0.7 · Added `scripts/repo_guard.py` (stdlib-only) and `tests/unit/test_repo_guard.py`. Gate passed. Ready for Phase 0 exit gate. |
 | 2026-11-27 | 0.6 · Verified Gemini (`gemini-3.5-flash-lite`), Groq (`llama-3.3-70b-versatile`), and Open-Meteo terms; created `config/providers.yaml` and `tests/unit/test_providers_config.py`. Gate passed. Next: 0.7. |
