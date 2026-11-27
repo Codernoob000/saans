@@ -2,7 +2,7 @@
 
 > **The AI reads this file first and updates it last, every session.** Keep it short, factual, and current. Newest entries at the top of each log.
 
-**Last updated:** 2026-11-27 · **Current phase:** 1 · **Next task:** 1.2 `core/aqi.py`
+**Last updated:** 2026-11-28 · **Current phase:** 1 · **Next task:** 1.3 `config/thresholds.yaml` and `core/rules.py`
 **Submission attempts used:** 0 of 3
 
 ---
@@ -12,7 +12,7 @@
 | Phase | Status | Notes |
 |---|---|---|
 | 0. Repo, tooling, decisions | ☑ Done | CI run #5 (`d7c25f5`, 2026-11-27) green; all exit items verified |
-| 1. Core engine: AQI and rules | ◐ In progress | Task 1.1 done |
+| 1. Core engine: AQI and rules | ◐ In progress | Tasks 1.1–1.2 done |
 | 2. Core engine: impact model and actions | ☐ Not started | |
 | 3. Data layer | ☐ Not started | |
 | 4. API and templates (no LLM) | ☐ Not started | |
@@ -28,7 +28,7 @@ Status values: ☐ Not started · ◐ In progress · ☑ Done (exit checklist fu
 
 | ID | Status | Evidence (test name or manual check) |
 |---|---|---|
-| AC-01 AQI boundaries | ☐ | |
+| AC-01 AQI boundaries | ◐ | `tests/unit/test_aqi.py`, `tests/property/test_aqi_properties.py` (estimated CPCB breakpoints, pending verification) |
 | AC-02 Sensitivity shift and monotonicity | ☐ | |
 | AC-03 Plan endpoint contents and latency | ☐ | |
 | AC-04 Action fields and ordering | ☐ | |
@@ -50,10 +50,10 @@ Status values: ☐ Not started · ◐ In progress · ☑ Done (exit checklist fu
 
 ## 3. Current task detail
 
-- **Task:** 1.2
+- **Task:** 1.3
 - **State:** not started
 - **Blockers:** none
-- **Next exact step:** verify official CPCB PM2.5 and PM10 breakpoints, write boundary tests, and implement `app/core/aqi.py`
+- **Next exact step:** create `config/thresholds.yaml` and implement `app/core/rules.py` (sensitivity shift, effective band, advice matrix, monotonicity property test)
 
 ## 4. Decision log
 
@@ -78,6 +78,7 @@ Format: `D-NNN · date · decision · reason · alternatives rejected`. A decisi
 | D-015 | 2026-11-27 | Replace `scripts/repo_guard.sh` with stdlib-only `scripts/repo_guard.py`; add `.gitattributes` with `* text=auto eol=lf` | Windows PowerShell compatibility and consistent LF line endings | architecture, plan, tracker |
 | D-016 | 2026-11-27 | Repo was initialised locally on `main` and `origin` remote added instead of cloning an empty repo | Same end state (`https://github.com/Codernoob000/saans.git`) | tracker |
 | D-017 | 2026-11-27 | Use Python 3.13.1 locally (`requires-python = ">=3.12"` in `pyproject.toml`) while targeting `py312` in ruff/mypy/CI | Python 3.13.1 is installed locally; keeps CI on 3.12 | tracker |
+| D-018 | 2026-11-28 | AQI gap & edge rules: round concentrations half-up (`floor(x + 0.5)`), cap at 500, tie goes to `pm25`, document partial AQI (PM2.5+PM10 only) and estimated CPCB breakpoints (`380`/`510` Severe bounds) as `verified: false` | Preserves bracket endpoints without continuous-interval drift; avoids unverified constants | tracker, plan |
 
 ## 5. Exact versions pinned (fill in Phase 0)
 
@@ -113,7 +114,7 @@ Anything marked `verified: false` in `assumptions.yaml` is listed here. Before s
 
 | Key | Current value | Source or "to verify" | Status |
 |---|---|---|---|
-| CPCB PM2.5 and PM10 breakpoints | (Phase 1) | Official CPCB AQI table | ☐ |
+| CPCB PM2.5 and PM10 breakpoints (entire table + Severe bounds 380 / 510) | `0–30, 31–60, 61–90, 91–120, 121–250, 251–380` (PM2.5); `0–50, 51–100, 101–250, 251–350, 351–430, 431–510` (PM10) | unverified, from memory (`verified: false`). Fetch attempts on `2026-11-28`: `https://app.cpcbccr.com/ccr_docs/About_AQI.pdf` (HTTP 200 HTML page, no numeric table/formula); `https://cpcb.nic.in/National-Air-Quality-Index/` (TLS/timeout); `https://pib.gov.in/newsite/PrintRelease.aspx?relid=110654` (HTTP 401). **Verify CPCB breakpoint table and Severe bounds against the official technical document; user to supply text.** | ☐ |
 | indoor.penetration_factor | | | ☐ |
 | indoor.deposition_rate | | | ☐ |
 | indoor.air_exchange (closed / vented / open) | | | ☐ |
@@ -155,6 +156,7 @@ Format: `date · phase.task · what was done · tests added · commands run and 
 
 | Date | Entry |
 |---|---|
+| 2026-11-28 | 1.2 · Implemented `app/core/aqi.py` (`ESTIMATED_CPCB_BREAKPOINTS`, `verified: false`), `tests/unit/test_aqi.py`, `tests/property/test_aqi_properties.py`; logged D-018 and CPCB fetch/verification item. Gate passed. Next: 1.3. |
 | 2026-11-27 | 1.1 · Implemented 12 domain enums, `DomainError`, and 11 Phase 1 frozen dataclasses in `app/core/models.py` with contract tests in `tests/unit/test_models.py`. Gate passed. Next: 1.2. |
 | 2026-11-27 | Phase 0 gate · CI run #5 (`d7c25f5`, 2026-11-27) green on all 4 jobs; Phase 0 marked ☑ Done. Awaiting `APPROVED PHASE 1`. |
 | 2026-11-27 | CI fix · Verified all 3 action SHAs via GitHub API, fixed `actions/setup-python` SHA (`a26af69be951a213d495a4c3e4e4022e16d87065 # v5`), added SHA-pinning rule to `rules.md`, logged `B-001`. |
