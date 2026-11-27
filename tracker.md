@@ -2,7 +2,7 @@
 
 > **The AI reads this file first and updates it last, every session.** Keep it short, factual, and current. Newest entries at the top of each log.
 
-**Last updated:** 2026-11-27 · **Current phase:** 0 · **Next task:** 0.5 CI workflow (.github/workflows/ci.yml)
+**Last updated:** 2026-11-27 · **Current phase:** 0 · **Next task:** 0.6 Verify LLM chain limits/models and Open-Meteo terms
 **Submission attempts used:** 0 of 3
 
 ---
@@ -11,7 +11,7 @@
 
 | Phase | Status | Notes |
 |---|---|---|
-| 0. Repo, tooling, decisions | ◐ In progress | Tasks 0.1–0.4 done |
+| 0. Repo, tooling, decisions | ◐ In progress | Tasks 0.1–0.5 done |
 | 1. Core engine: AQI and rules | ☐ Not started | |
 | 2. Core engine: impact model and actions | ☐ Not started | |
 | 3. Data layer | ☐ Not started | |
@@ -50,10 +50,10 @@ Status values: ☐ Not started · ◐ In progress · ☑ Done (exit checklist fu
 
 ## 3. Current task detail
 
-- **Task:** 0.5
+- **Task:** 0.6
 - **State:** not started
 - **Blockers:** none
-- **Next exact step:** create `.github/workflows/ci.yml` per `architecture.md` section 14
+- **Next exact step:** verify Gemini/Groq free-tier limits and model names, fill `config/providers.yaml`, and re-check Open-Meteo terms
 
 ## 4. Decision log
 
@@ -152,6 +152,7 @@ Format: `date · phase.task · what was done · tests added · commands run and 
 
 | Date | Entry |
 |---|---|
+| 2026-11-27 | 0.5 · Added `.github/workflows/ci.yml` with SHA-pinned actions (ruff, mypy, pytest, bandit, pip-audit, gitleaks, repo-guard, a11y). Gate passed. Next: 0.6. |
 | 2026-11-27 | 0.4 · Created `app/` package skeleton, directory placeholders, `/healthz` route, and `tests/api/test_healthz.py`. Gate passed. Next: 0.5. |
 | 2026-11-27 | 0.3 · Created `pyproject.toml`, pinned `requirements.txt` and `requirements-dev.txt`, recorded versions + D-017 in `tracker.md`. Next: 0.4. |
 | 2026-11-27 | 0.1–0.2 · Verified `main` branch, added `origin` remote, created `.gitignore` and `LICENSE`, logged D-016, marked 0.1 and 0.2 done. Next: 0.3. |
