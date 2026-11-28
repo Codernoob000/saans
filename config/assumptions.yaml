@@ -1,0 +1,7 @@
+# Placeholder scaffold for Task 2.1; populated with cited constants in Task 2.2.
+indoor.penetration_factor:
+  value: null
+  unit: dimensionless
+  source: "none, placeholder"
+  confidence: low
+  verified: false

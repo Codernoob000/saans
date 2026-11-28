@@ -2,7 +2,7 @@
 
 > **The AI reads this file first and updates it last, every session.** Keep it short, factual, and current. Newest entries at the top of each log.
 
-**Last updated:** 2026-11-28 · **Current phase:** 2 · **Next task:** 2.1
+**Last updated:** 2026-11-28 · **Current phase:** 2 · **Next task:** 2.2
 **Submission attempts used:** 0 of 3
 
 ---
@@ -13,7 +13,7 @@
 |---|---|---|
 | 0. Repo, tooling, decisions | ☑ Done | CI run #5 (`d7c25f5`, 2026-11-27) green; all exit items verified |
 | 1. Core engine: AQI and rules | ☑ Done | Tasks 1.1–1.5 done; `app/core` 100% cov; unverified constants logged in Section 7 |
-| 2. Core engine: impact model and actions | ☐ Not started | |
+| 2. Core engine: impact model and actions | ◐ In progress | Task 2.1 done |
 | 3. Data layer | ☐ Not started | |
 | 4. API and templates (no LLM) | ☐ Not started | |
 | 5. LLM layer | ☐ Not started | |
@@ -50,10 +50,10 @@ Status values: ☐ Not started · ◐ In progress · ☑ Done (exit checklist fu
 
 ## 3. Current task detail
 
-- **Task:** Phase 1 exit gate (`/phase-gate`)
-- **State:** ready
+- **Task:** 2.2
+- **State:** not started
 - **Blockers:** none
-- **Next exact step:** run `/phase-gate` for Phase 1 and verify exit checklist
+- **Next exact step:** populate `config/assumptions.yaml` with cited constants (or `verified: false` estimates logged in Section 7)
 
 ## 4. Decision log
 
@@ -162,6 +162,7 @@ Format: `date · phase.task · what was done · tests added · commands run and 
 
 | Date | Entry |
 |---|---|
+| 2026-11-28 | 2.1 · Implemented `app/core/assumptions.py` (`parse_assumptions`, `Assumptions`, `unverified_keys`), placeholder `config/assumptions.yaml`, unit + Hypothesis tests. Gate passed. Next: 2.2. |
 | 2026-11-28 | Phase 1 gate · All 5 tasks (`1.1`–`1.5`) verified: `app/core` 100% cov, 6 Hypothesis properties (250 examples each), `ruff` & `mypy --strict` clean; unverified items logged in Section 7. Approved. |
 | 2026-11-28 | 1.5 · Implemented `trailing_24h_mean` (`MIN_VALID_TRAILING_HOURS = 18`, Option A) in `app/core/aqi.py`, unit + Hypothesis tests, logged D-020. Gate passed. Ready for `/phase-gate`. |
 | 2026-11-28 | 1.4 · Implemented `app/core/windows.py`, `tests/unit/test_windows.py`, `tests/property/test_windows_properties.py`; logged D-019 and window/hourly assumptions. Gate passed. Next: 1.5. |

@@ -57,7 +57,7 @@ Exit checklist
 **Goal:** every recommendation has a number with a formula.
 
 Tasks
-- [ ] 2.1 `config/assumptions.yaml` loader and validator (required keys; the loader test).
+- [x] 2.1 `config/assumptions.yaml` loader and validator (required keys; the loader test).
 - [ ] 2.2 Fill assumptions with **cited** values (penetration, deposition, air exchange rates, the DIY box CADR, in-vehicle factors, inhalation rates, emission factors, cooking source rates). Anything unverifiable gets `verified: false` and an entry under "Assumptions to verify" in `tracker.md`.
 - [ ] 2.3 `core/indoor.py` with tests (units, limits as CADR → ∞, CADR = 0 baseline) and a property test (a bigger CADR never raises `C_in`).
 - [ ] 2.4 `core/exposure.py` and `core/emissions.py` with tests.
